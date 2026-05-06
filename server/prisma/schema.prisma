@@ -1,0 +1,45 @@
+// Prisma schema for Portfolio Backend
+// Run `npx prisma migrate dev --name init` to apply this schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Projects table — stores portfolio project cards
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  tech_stack  String[] // Array of technology names e.g. ["React", "Node.js"]
+  github_link String?
+  demo_link   String?
+  created_at  DateTime @default(now())
+
+  @@map("projects")
+}
+
+// Skills table — programming languages, tools, frameworks
+model Skill {
+  id       Int    @id @default(autoincrement())
+  name     String
+  level    Int    // 0–100 representing proficiency percentage
+  category String // e.g. "Languages", "Frameworks", "Tools"
+
+  @@map("skills")
+}
+
+// Contacts table — stores contact form submissions
+model Contact {
+  id         Int      @id @default(autoincrement())
+  name       String
+  email      String
+  message    String
+  created_at DateTime @default(now())
+
+  @@map("contacts")
+}

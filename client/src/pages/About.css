@@ -1,0 +1,125 @@
+/* About Section Styles */
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+/* Bio card */
+.about__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.about__bio-title {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+.about__bio p {
+  color: var(--text-secondary);
+  font-size: 0.97rem;
+  line-height: 1.8;
+}
+
+/* Quick facts */
+.about__quick-facts {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.about__fact {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.about__fact-icon { font-size: 1rem; }
+.about__fact a    { color: var(--accent); }
+
+/* Right column */
+.about__right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.about__section-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+/* Education timeline */
+.about__timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.about__timeline-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.25rem;
+}
+.about__timeline-icon {
+  font-size: 1.5rem;
+  min-width: 36px;
+}
+.about__timeline-degree {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+.about__timeline-school {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.6rem;
+}
+.about__timeline-meta {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Interests grid */
+.about__interests-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+.about__interest-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+.about__interest-chip:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  background: var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .about__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .about__interests-grid { grid-template-columns: 1fr 1fr; }
+}
