@@ -1,4 +1,4 @@
-# 🚀 Professional Portfolio Website
+# Professional Portfolio Website
 
 A full-stack personal portfolio website for a Computer Science student, built with **React.js**, **Node.js/Express**, and **PostgreSQL**. This system features a dynamic project board, skills management, and a secure contact form.
 
@@ -51,7 +51,7 @@ Blogger/
 
 ---
 
-## ⚡ Prerequisites
+##  Prerequisites
 
 Before running locally, ensure you have the following installed:
 
@@ -63,7 +63,7 @@ Before running locally, ensure you have the following installed:
 
 ---
 
-## 🛠️ Local Setup — Step by Step
+##  Local Setup — Step by Step
 
 ### Step 1 — Clone the repository
 ```bash
@@ -129,7 +129,7 @@ Visit **http://localhost:5173** to see the system in action!
 
 ---
 
-## 🌐 API Endpoints
+##  API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -153,7 +153,7 @@ Visit **http://localhost:5173** to see the system in action!
 
 ---
 
-## 🎨 Customization
+##  Customization
 
 To personalize the portfolio, update:
 
@@ -178,7 +178,7 @@ To personalize the portfolio, update:
 | `npm run db:migrate` | Run Prisma migrations |
 | `npm run db:seed` | Seed database with sample data |
 | `npm run db:studio` | Open Prisma Studio (DB GUI) |
-| `npm run db:reset` | Reset database (⚠️ deletes all data) |
+| `npm run db:reset` | Reset database ( deletes all data) |
 
 ### Client
 | Command | Description |
@@ -189,6 +189,6 @@ To personalize the portfolio, update:
 
 ---
 
-## 📄 License
+##  License
 
-MIT © Alex Johnson
+MIT © KUR.J
