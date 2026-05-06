@@ -1,11 +1,21 @@
-# 🚀 CS Portfolio Website
+# 🚀 Professional Portfolio Website
 
-A full-stack personal portfolio website for a Computer Science student, built with **React.js**, **Node.js/Express**, and **PostgreSQL**.
+A full-stack personal portfolio website for a Computer Science student, built with **React.js**, **Node.js/Express**, and **PostgreSQL**. This system features a dynamic project board, skills management, and a secure contact form.
 
 ![Tech Stack](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white)
+
+---
+
+## ✨ Features
+
+- **Dynamic Projects**: Projects are fetched from a PostgreSQL database via a REST API.
+- **Skills Matrix**: Proficiency-based skills display grouped by category.
+- **Modern UI/UX**: Dark/Light mode support with glassmorphism and smooth animations.
+- **Responsive Design**: Optimized for mobile, tablet, and desktop viewing.
+- **Contact System**: Functional contact form with server-side processing.
 
 ---
 
@@ -15,28 +25,27 @@ A full-stack personal portfolio website for a Computer Science student, built wi
 Blogger/
 ├── client/               # React frontend (Vite)
 │   ├── src/
-│   │   ├── api/          # Axios instance
-│   │   ├── components/   # Navbar, Footer
-│   │   ├── context/      # ThemeContext (dark/light)
-│   │   ├── hooks/        # useFetch
-│   │   ├── pages/        # Home, About, Skills, Projects, Contact
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css     # Design system
-│   ├── .env
+│   │   ├── api/          # Axios instance configured for API communication
+│   │   ├── components/   # UI Components (Navbar, Footer, etc.)
+│   │   ├── context/      # ThemeContext for global state
+│   │   ├── hooks/        # Custom hooks (useFetch)
+│   │   ├── pages/        # Main sections (Home, About, Skills, Projects, Contact)
+│   │   ├── assets/       # Images, Logo, Avatar
+│   │   └── index.css     # Global styles and Design System
+│   ├── .env              # Frontend environment variables
 │   └── package.json
 │
 └── server/               # Node.js/Express backend
     ├── prisma/
-    │   ├── schema.prisma # Database schema
-    │   └── seed.js       # Sample data seeder
+    │   ├── schema.prisma # PostgreSQL Database Schema
+    │   └── seed.js       # Database seeder (Projects & Skills)
     ├── src/
-    │   ├── config/       # Prisma client
-    │   ├── controllers/  # Business logic
-    │   ├── middleware/    # Validation, error handling
-    │   ├── routes/       # Express routers
-    │   └── app.js        # Entry point
-    ├── .env
+    │   ├── config/       # Database connection config
+    │   ├── controllers/  # API business logic
+    │   ├── middleware/   # Validation & Error Handling
+    │   ├── routes/       # API endpoints definition
+    │   └── app.js        # Server entry point
+    ├── .env              # Backend environment variables
     └── package.json
 ```
 
@@ -44,12 +53,12 @@ Blogger/
 
 ## ⚡ Prerequisites
 
-Before running locally, make sure you have:
+Before running locally, ensure you have the following installed:
 
 | Tool | Version | Download |
 |------|---------|----------|
-| Node.js | v18+ | https://nodejs.org |
-| PostgreSQL | v14+ | https://www.postgresql.org |
+| Node.js | v18+ | [nodejs.org](https://nodejs.org) |
+| PostgreSQL | v14+ | [postgresql.org](https://www.postgresql.org) |
 | npm | v9+ | Included with Node.js |
 
 ---
@@ -58,18 +67,16 @@ Before running locally, make sure you have:
 
 ### Step 1 — Clone the repository
 ```bash
-git clone https://github.com/yourusername/portfolio.git
-cd portfolio
+git clone https://github.com/Jacob-Kur-Ayuen-Areet/Career-website.git
+cd Career-website
 ```
 
 ### Step 2 — Set up the Database
 
-1. Open **pgAdmin** or **psql** and create a new database:
+1. Create a new PostgreSQL database (e.g., via pgAdmin or `psql`):
 ```sql
 CREATE DATABASE portfolio_db;
 ```
-
-2. Note your PostgreSQL **username**, **password**, **host** (usually `localhost`), and **port** (usually `5432`).
 
 ---
 
@@ -79,7 +86,7 @@ CREATE DATABASE portfolio_db;
 cd server
 ```
 
-Open `server/.env` and update with your real credentials:
+Create a `.env` file in the `server` folder:
 ```env
 DATABASE_URL="postgresql://YOUR_USER:YOUR_PASSWORD@localhost:5432/portfolio_db"
 PORT=5000
@@ -89,60 +96,36 @@ NODE_ENV="development"
 
 ---
 
-### Step 4 — Install & Migrate the Database
+### Step 4 — Initialize & Seed
 
 ```bash
 # Install dependencies
 npm install
 
-# Run Prisma migrations (creates tables in PostgreSQL)
+# Run Prisma migrations to create tables
 npm run db:migrate
 
-# Seed with sample data (projects, skills)
+# Seed the database with projects and skills
 npm run db:seed
 ```
 
 ---
 
-### Step 5 — Start the Backend
+### Step 5 — Start the Servers
 
+**Start Backend (Server folder):**
 ```bash
 npm run dev
 ```
 
-You should see:
-```
-✅ Server running on http://localhost:5000
-   Environment: development
-```
-
-Test it: open http://localhost:5000 in your browser — you should see `🚀 Portfolio API is running!`
-
----
-
-### Step 6 — Configure the Frontend
-
-Open a **new terminal**:
-
+**Start Frontend (Client folder in a new terminal):**
 ```bash
 cd client
-```
-
-The `client/.env` file is already configured for local development:
-```env
-VITE_API_URL=http://localhost:5000
-```
-
----
-
-### Step 7 — Install & Start the Frontend
-
-```bash
 npm install
 npm run dev
 ```
 
-Open **http://localhost:5173** in your browser. 🎉
+Visit **http://localhost:5173** to see the system in action!
 
 ---
 
@@ -150,112 +133,23 @@ Open **http://localhost:5173** in your browser. 🎉
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/api/projects` | Fetch all projects |
-| POST | `/api/projects` | Add a new project |
-| GET | `/api/skills` | Fetch all skills |
-| POST | `/api/skills` | Add a new skill |
-| POST | `/api/contact` | Submit a contact message |
-
-### Example: Add a Project
-```bash
-curl -X POST http://localhost:5000/api/projects \
-  -H "Content-Type: application/json" \
-  -d '{
-    "title": "My New Project",
-    "description": "A cool project I built.",
-    "tech_stack": ["React", "Node.js"],
-    "github_link": "https://github.com/you/project",
-    "demo_link": "https://myproject.vercel.app"
-  }'
-```
-
-### Example: Add a Skill
-```bash
-curl -X POST http://localhost:5000/api/skills \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "Rust",
-    "level": 55,
-    "category": "Languages"
-  }'
-```
+| GET | `/api/projects` | Fetch all projects from DB |
+| GET | `/api/skills` | Fetch skills by category |
+| POST | `/api/contact` | Submit message to database |
 
 ---
 
-## 🗄️ Database Schema
+## 🚀 Deployment
 
-```prisma
-model Project {
-  id          Int      @id @default(autoincrement())
-  title       String
-  description String
-  tech_stack  String[]
-  github_link String?
-  demo_link   String?
-  created_at  DateTime @default(now())
-}
+### Frontend (Vercel)
+- Connect your GitHub repo to Vercel.
+- Set Root Directory to `client`.
+- Add `VITE_API_URL` environment variable pointing to your deployed backend.
 
-model Skill {
-  id       Int    @id @default(autoincrement())
-  name     String
-  level    Int        // 0–100
-  category String     // Languages | Frameworks | Tools
-}
-
-model Contact {
-  id         Int      @id @default(autoincrement())
-  name       String
-  email      String
-  message    String
-  created_at DateTime @default(now())
-}
-```
-
----
-
-## 🚀 Deployment Guide
-
-### Frontend → Vercel
-
-1. Push `client/` to GitHub
-2. Go to [vercel.com](https://vercel.com) → **New Project** → Import repo
-3. Set **Root Directory** to `client`
-4. Add environment variable:
-   ```
-   VITE_API_URL = https://your-backend.onrender.com
-   ```
-5. Deploy ✅
-
----
-
-### Backend → Render
-
-1. Push `server/` to GitHub
-2. Go to [render.com](https://render.com) → **New Web Service** → Connect repo
-3. Set **Root Directory** to `server`
-4. Build command: `npm install && npx prisma generate`
-5. Start command: `npm start`
-6. Add environment variables:
-   ```
-   DATABASE_URL = <your cloud postgres URL>
-   PORT = 5000
-   CLIENT_URL = https://your-portfolio.vercel.app
-   NODE_ENV = production
-   ```
-7. Deploy ✅
-
----
-
-### Database → Neon (Free PostgreSQL Cloud)
-
-1. Go to [neon.tech](https://neon.tech) → Create account → New Project
-2. Copy the **Connection String** (starts with `postgresql://...`)
-3. Paste it as `DATABASE_URL` in Render's environment variables
-4. In Render, add a one-time job or run locally:
-   ```bash
-   DATABASE_URL="your_neon_url" npx prisma migrate deploy
-   DATABASE_URL="your_neon_url" node prisma/seed.js
-   ```
+### Backend (Render / Railway)
+- Set Root Directory to `server`.
+- Add `DATABASE_URL` from your cloud PostgreSQL provider (e.g., Neon.tech).
+- Run `npx prisma migrate deploy` in your build command.
 
 ---
 
